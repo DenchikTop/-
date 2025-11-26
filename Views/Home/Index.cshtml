@@ -1,0 +1,86 @@
+﻿@model HandMadeMarket.Controllers.HomeIndexViewModel
+@{
+    ViewData["Title"] = "Главная";
+    ViewData["SearchQuery"] = Model.SearchQuery;
+}
+
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <div class="flex items-center justify-between mb-8">
+        <h2 class="text-3xl font-bold text-gray-900">Популярные товары</h2>
+        <form method="get" class="flex items-center space-x-4">
+            <input type="hidden" name="searchQuery" value="@Model.SearchQuery" />
+            <select name="sort" class="border border-gray-300 rounded-lg px-4 py-2 focus:ring-2 focus:ring-orange-500 focus:border-transparent">
+                <option>Сортировать по</option>
+                <option>Цене: по возрастанию</option>
+                <option>Цене: по убыванию</option>
+                <option>Рейтингу</option>
+                <option>Новинкам</option>
+            </select>
+            <button type="submit" class="bg-gray-200 px-4 py-2 rounded">Применить</button>
+        </form>
+    </div>
+
+    @if (Model.Products.Count == 0)
+    {
+        <div class="text-center py-12">
+            <div class="text-gray-400 mb-4">
+                <i data-lucide="search" class="w-12 h-12 mx-auto"></i>
+            </div>
+            <h3 class="text-xl font-semibold text-gray-900 mb-2">Ничего не найдено</h3>
+            <p class="text-gray-600">Попробуйте изменить поисковый запрос</p>
+        </div>
+    }
+    else
+    {
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+            @foreach (var product in Model.Products)
+            {
+                <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition-shadow duration-300">
+                    <div class="relative">
+                        <img src="@product.ImageUrl" alt="@product.Title" class="w-full h-48 object-cover" />
+                        <button class="absolute top-3 right-3 p-2 bg-white rounded-full shadow-md hover:bg-gray-50 transition-colors">
+                            <i data-lucide="heart" class="w-5 h-5 text-gray-600"></i>
+                        </button>
+                    </div>
+                    <div class="p-4">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-sm text-orange-600 font-medium">@product.Category</span>
+                            <div class="flex items-center">
+                                <i data-lucide="star" class="text-yellow-400 fill-current w-4 h-4"></i>
+                                <span class="ml-1 text-sm text-gray-600">@product.Rating</span>
+                            </div>
+                        </div>
+                        <h3 class="font-semibold text-gray-900 mb-2 line-clamp-2">@product.Title</h3>
+                        <p class="text-gray-600 text-sm mb-3 line-clamp-2">@product.Description</p>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-xl font-bold text-gray-900">@product.Price ₽</span>
+                            <span class="text-sm text-gray-500">@product.Reviews отзывов</span>
+                        </div>
+                        <div class="flex items-center justify-between text-sm text-gray-500 mb-4">
+                            <div class="flex items-center">
+                                <i data-lucide="user" class="w-3.5 h-3.5 mr-1"></i>
+                                <span>@product.Seller</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i data-lucide="map-pin" class="w-3.5 h-3.5 mr-1"></i>
+                                <span>@product.Location</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center text-sm text-gray-500">
+                                <i data-lucide="truck" class="w-3.5 h-3.5 mr-1"></i>
+                                <span>@product.Delivery</span>
+                            </div>
+                            <button class="bg-orange-500 text-white px-4 py-2 rounded-lg hover:bg-orange-600 transition-colors flex items-center">
+                                <i data-lucide="plus" class="w-4 h-4 mr-1"></i>
+                                В корзину
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>
+
+<script>lucide.createIcons();</script>

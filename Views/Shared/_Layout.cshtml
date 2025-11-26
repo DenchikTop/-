@@ -1,0 +1,121 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - HandMadeMarket</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" />
+    <!-- Tailwind via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        orange: {
+                            500: '#f97316',
+                            600: '#ea580c'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        .line-clamp-2 {
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <header class="bg-white shadow-sm border-b">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-8">
+                    <h1 class="text-2xl font-bold text-gray-900">HandMadeMarket</h1>
+                    <nav class="hidden md:flex space-x-6">
+                        <a href="/" class="text-gray-600 hover:text-gray-900 transition-colors">Главная</a>
+                        <a href="#" class="text-gray-600 hover:text-gray-900 transition-colors">Магазины</a>
+                        <a href="#" class="text-gray-600 hover:text-gray-900 transition-colors">Категории</a>
+                        <a href="#" class="text-gray-600 hover:text-gray-900 transition-colors">О нас</a>
+                    </nav>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <form method="get" asp-action="Index" asp-controller="Home" class="relative hidden md:block">
+                        <input type="text" name="searchQuery" value="@ViewData["SearchQuery"]"
+                               placeholder="Поиск товаров и мастеров..."
+                               class="w-80 pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent" />
+                        <span class="absolute left-3 top-2.5 text-gray-400">
+                            <i data-lucide="search" class="w-5 h-5"></i>
+                        </span>
+                    </form>
+                    <button class="p-2 text-gray-600 hover:text-orange-600 transition-colors relative">
+                        <i data-lucide="heart" class="w-6 h-6"></i>
+                    </button>
+                    <button class="p-2 text-gray-600 hover:text-orange-600 transition-colors relative">
+                        <i data-lucide="shopping-cart" class="w-6 h-6"></i>
+                    </button>
+                    <button class="p-2 text-gray-600 hover:text-orange-600 transition-colors">
+                        <i data-lucide="bell" class="w-6 h-6"></i>
+                    </button>
+                    <a href="/Home/Profile" class="flex items-center space-x-2 bg-orange-500 text-white px-4 py-2 rounded-lg hover:bg-orange-600 transition-colors">
+                        <i data-lucide="user" class="w-5 h-5"></i>
+                        <span>Профиль</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main role="main">
+        @RenderBody()
+    </main>
+
+    <footer class="bg-white border-t mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-lg font-semibold text-gray-900 mb-4">HandMadeMarket</h3>
+                    <p class="text-gray-600">Платформа для мастеров и покупателей уникальных хендмейд товаров.</p>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-gray-900 mb-4">Для мастеров</h4>
+                    <ul class="space-y-2 text-gray-600">
+                        <li><a href="#" class="hover:text-orange-600">Как начать продавать</a></li>
+                        <li><a href="#" class="hover:text-orange-600">Тарифы и комиссии</a></li>
+                        <li><a href="#" class="hover:text-orange-600">Поддержка мастеров</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-gray-900 mb-4">Для покупателей</h4>
+                    <ul class="space-y-2 text-gray-600">
+                        <li><a href="#" class="hover:text-orange-600">Доставка и оплата</a></li>
+                        <li><a href="#" class="hover:text-orange-600">Возврат товаров</a></li>
+                        <li><a href="#" class="hover:text-orange-600">Безопасность покупок</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-gray-900 mb-4">Контакты</h4>
+                    <ul class="space-y-2 text-gray-600">
+                        <li><a href="#" class="hover:text-orange-600">Служба поддержки</a></li>
+                        <li><a href="#" class="hover:text-orange-600">Партнерство</a></li>
+                        <li><a href="#" class="hover:text-orange-600">О компании</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t mt-8 pt-8 text-center text-gray-600">
+                <p>&copy; 2025 HandMadeMarket. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>lucide.createIcons();</script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
